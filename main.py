@@ -11,7 +11,7 @@ print("Step 2/4: Cleaning data")
 good_rows, bad_rows = transform(raw_rows)
 
 print("Step 3/4: Loading into Excel")
-workbook, loaded, skipped, = load(OUTPUT_FILE, good_rows, bad_rows)
+workbook, loaded, skipped = load(OUTPUT_FILE, good_rows, bad_rows)
 
 stats={
     "status": get_status(failed_sources),
@@ -22,7 +22,7 @@ stats={
     "failed_sources" : failed_sources,
 }
 
-print("Step 4/4 : Writing report")
+print("Step 4/4: Writing report")
 write_summary(workbook)
 add_run_history(workbook, stats)
 

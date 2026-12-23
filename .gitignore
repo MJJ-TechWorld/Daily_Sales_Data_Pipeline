@@ -1,2 +1,3 @@
-.vscode
+data/.vscode
 datapipe_output.xlsx
+__pycache__

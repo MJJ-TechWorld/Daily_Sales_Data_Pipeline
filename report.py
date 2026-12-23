@@ -1,9 +1,6 @@
 from datetime import datetime
 
-SALES_COLUMNS = ["order_id", "store", "date", "product", "qty", "price", "amount"]
-REJECTED_COLUMNS = ["order_id", "store", "date", "product", "qty", "price", "reason"]
-HISTORY_COLUMNS = ["order_id", "good_rows", "bad_rows"]
-
+from sources import HISTORY_COLUMNS
 
 def calculate_summary(sales_sheet):
     total_revenue = 0
@@ -21,6 +18,7 @@ def calculate_summary(sales_sheet):
         store_totals[store] = store_totals.get(store, 0) + amount
 
     return total_revenue, store_totals, product_totals
+    products_total[product] = product_totals.get(product, 0) + amount
 
 def write_summary(workbook):
     sheet = workbook["Summary"]

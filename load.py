@@ -1,8 +1,6 @@
 from openpyxl import Workbook, load_workbook
 import os
-SALES_COLUMNS = ["order_id", "store", "date", "product", "qty", "price", "amount"]
-REJECTED_COLUMNS = ["order_id", "store", "date", "product", "qty", "price", "reason"]
-HISTORY_COLUMNS = ["order_id", "good_rows", "bad_rows"]
+from sources import SALES_COLUMNS, REJECTED_COLUMNS, HISTORY_COLUMNS
 
 def open_workbook(path):
     if os.path.exists(path):
@@ -38,7 +36,7 @@ def rejected_key(values):
         else:
             value = str(value)
         value_tuple = value_tuple + (value,)
-        return value_tuple
+    return value_tuple
 
 def existing_rejected_keys(sheet):
     keys = set()
