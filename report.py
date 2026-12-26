@@ -16,9 +16,9 @@ def calculate_summary(sales_sheet):
 
         total_revenue = total_revenue + amount
         store_totals[store] = store_totals.get(store, 0) + amount
+        product_totals[product] = product_totals.get(product, 0) + amount
 
     return total_revenue, store_totals, product_totals
-    products_total[product] = product_totals.get(product, 0) + amount
 
 def write_summary(workbook):
     sheet = workbook["Summary"]

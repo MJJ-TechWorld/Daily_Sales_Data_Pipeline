@@ -51,7 +51,7 @@ def clean_row(row):
     if quantity is None:
         reasons.append("Invalid quantity")
     if price is None:
-        reasons.append("Invalid Price")
+        reasons.append("Invalid price")
     if reasons:
         return None, reasons
     else:
